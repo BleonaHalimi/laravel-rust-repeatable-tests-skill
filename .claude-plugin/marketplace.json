@@ -1,0 +1,17 @@
+{
+  "name": "laravel-rust-repeatable-tests-skill",
+  "owner": {
+    "name": "Bleona Halimi",
+    "url": "https://github.com/BleonaHalimi"
+  },
+  "metadata": {
+    "description": "Make Laravel Rust tests repeatable without weakening the app: no backdoors, and security values stay random."
+  },
+  "plugins": [
+    {
+      "name": "repeatable-laravel-rust-tests",
+      "source": "./",
+      "description": "Make Laravel Rust tests repeatable without weakening the app: no backdoors, and security values stay random."
+    }
+  ]
+}

@@ -33,6 +33,13 @@ See [SECURITY.md](SECURITY.md).
 npx skills add BleonaHalimi/laravel-rust-repeatable-tests-skill
 ```
 
+Or, in Claude Code, as a plugin:
+
+```shell
+claude plugin marketplace add BleonaHalimi/laravel-rust-repeatable-tests-skill
+claude plugin install repeatable-laravel-rust-tests@laravel-rust-repeatable-tests-skill
+```
+
 ## Find the sources in an app
 
 ```shell

@@ -1,0 +1,18 @@
+{
+  "name": "repeatable-laravel-rust-tests",
+  "version": "1.0.0",
+  "description": "Make Laravel Rust tests repeatable without weakening the app: no backdoors, and security values stay random.",
+  "author": {
+    "name": "Bleona Halimi",
+    "url": "https://github.com/BleonaHalimi"
+  },
+  "homepage": "https://github.com/BleonaHalimi/laravel-rust-repeatable-tests-skill",
+  "repository": "https://github.com/BleonaHalimi/laravel-rust-repeatable-tests-skill",
+  "license": "MIT",
+  "keywords": [
+    "laravel-rust",
+    "rust",
+    "testing",
+    "flaky-tests"
+  ]
+}
