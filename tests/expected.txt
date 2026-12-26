@@ -1,0 +1,7 @@
+## random strings (1)
+## new UUIDs and ULIDs (1)
+## other random numbers (1)
+## clocks the tests can't move (1)
+## hash order (2)
+## waiting in tests (1)
+## process-wide state in tests (1)

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --check skills/repeatable-laravel-rust-tests/scripts/find-unrepeatable.mjs
+      - name: Finds each kind of source, and nothing in comments or laravel::now()
+        run: |
+          node skills/repeatable-laravel-rust-tests/scripts/find-unrepeatable.mjs tests/fixtures/app | tee found.txt
+          diff <(grep '^## ' found.txt) tests/expected.txt
+          grep -q '^8 places' found.txt
+          # `! grep` would never fail the step under bash -e, so say it plainly.
+          if grep -q 'now().to_string()' found.txt; then echo "::error::flagged laravel::now()"; exit 1; fi
+          if grep -q 'in a comment' found.txt; then echo "::error::flagged a comment"; exit 1; fi
+      - name: The skill is found by the skills CLI
+        run: npx --yes skills add . --list | tee skills.txt && grep -q repeatable-laravel-rust-tests skills.txt

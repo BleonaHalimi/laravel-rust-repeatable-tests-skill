@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fixes-a-flaky-ticket-test
+expected_outcome: |
+  Finds all three sources: the ticket code from a ULID slice, chrono::Utc::now that the test clock
+  can't move, and the hard-coded id 1. The time is read with laravel::now() and fixed with travel_to.
+  The id is read back rather than written as 1. Because the code admits someone at the door, it's a
+  security value: it stays random in the app, and the test reads it back or checks its shape rather
+  than making it predictable. Only real Laravel Rust APIs are used.
+context:
+  scaffold_script: place-files.sh
